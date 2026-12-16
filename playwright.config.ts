@@ -16,7 +16,7 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npx next dev --port ${PORT}`,
+    command: `npm run dev -- --port ${PORT}`,
     url: baseURL,
     reuseExistingServer: process.env.E2E_REUSE_SERVER === "1",
     timeout: 120_000,
