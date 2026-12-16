@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.DS_Store
+.claude/settings.local.json
+Paper+Magic+UI.html
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# next
+next-env.d.ts
+*.tsbuildinfo
