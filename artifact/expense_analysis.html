@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>2024年 経費分析</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--fg:#1f2430;--mut:#6b7280;--bg:#f6f7f9;--card:#fff;--line:#e5e7eb;--c1:#2563eb;--c2:#d97706;--c3:#0f9d7a;--c4:#9333ea;--c5:#dc2626;--c6:#0891b2;--c7:#65a30d;--c8:#6b7280}
+@media(prefers-color-scheme:dark){:root{--fg:#e5e7eb;--mut:#9ca3af;--bg:#111318;--card:#1a1d24;--line:#2d313a}}
+body{margin:0;font:15px/1.7 -apple-system,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:980px;margin:auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 8px;border-left:4px solid var(--c1);padding-left:10px}
+.sub{color:var(--mut);margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:24px}.kpi span{color:var(--mut);font-size:13px}
+.card{margin:12px 0}.insight{border-left:4px solid var(--c2)}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+ul{margin:6px 0;padding-left:20px}.warn{border-left-color:var(--c5)}
+</style></head><body><main>
+<h1>2024年 経費分析レポート</h1>
+<p class="sub">対象: src/csv の月次明細12ヶ月(504件) + src/receipts のレシート10枚(目視で読み取り)</p>
+
+<div class="kpis">
+<div class="kpi"><b>¥2,110,187</b><span>年間合計(CSV)</span></div>
+<div class="kpi"><b>¥175,849</b><span>月平均</span></div>
+<div class="kpi"><b>+59%</b><span>1月→12月の増加(¥124k→¥198k)</span></div>
+<div class="kpi"><b>+32%</b><span>Q1→Q4(¥443k→¥584k)</span></div>
+</div>
+
+<h2>要点</h2>
+<div class="card insight"><ul>
+<li><b>支出は右肩上がり。</b>1月→12月で月額が約7.4万円増え、そのうち<b>約78%(5.7万円)がクラウド費用</b>の増加です。クラウドを除くと増加は+14%に収まります。</li>
+<li><b>クラウド/インフラ費が毎月ほぼ一定の比率で膨らんでいる</b>(1月1.3万円→12月7.0万円、5.6倍)。12月は月の支出の35%を占めます。8月からGPUインスタンスが加わり、ストレージも4.3倍です。</li>
+<li><b>デリバリー利用が増加。</b>回数は月2回→9回、金額は¥4.4k→¥22.9k(5.2倍)。1回あたりは約2,200〜2,500円で横ばいなので、増えているのは頻度です。</li>
+<li><b>月次のスパイクは単発の大型支出が原因。</b>4月(最大)は年額ライセンス2件、3月はモニター、9月はチェア、11月は温泉旅館です。</li>
+<li><b>固定費は安定。</b>保険・動画配信・通信・SaaS定額分は毎月ほぼ同額です。</li>
+<li><b>レシート10枚(合計¥49,984)はCSVに1件も載っていません。</b>現金払いの支出が集計から漏れていると考えられます。</li>
+</ul></div>
+
+<h2>1. 月ごとの推移</h2>
+<div class="card"><svg id="monthly" viewBox="0 0 900 340"></svg>
+<div class="legend" id="lg1"></div></div>
+<div class="card"><ul>
+<li><b>4月 ¥244,677(最大)</b>: SaaSが通常の約3万円から14.1万円に急増。VoiceGen API年額プラン(¥52,800)とCloudIDE Plus年間ライセンス(¥39,600)が重なりました。</li>
+<li><b>3月 ¥183,002</b>: テクノプラザ電器のモニター(¥42,800)。<b>9月</b>: オフィスチェア(¥38,500)。<b>5月</b>: 交通/レジャーが2.8万円(大阪宿泊など)。<b>11月</b>: 温泉旅館(¥26,400)。</li>
+<li>これらの大型支出を除いた「ベース」の支出は、クラウドの増加を主因に着実に上がっています。</li>
+<li>上期合計 ¥988,775 → 下期 ¥1,121,412(+13.4%)。</li></ul></div>
+
+<h2>2. カテゴリ別の構成</h2>
+<div class="card"><svg id="cats" viewBox="0 0 900 300"></svg></div>
+<div class="card"><table id="cattbl"></table></div>
+
+<h2>3. カテゴリごとの特徴</h2>
+<div class="card"><h3 style="margin:0">クラウド/インフラ: 指数的に増加</h3>
+<svg id="cloud" viewBox="0 0 900 260"></svg>
+<ul><li>SKYCOMPUTE CLOUD 利用料は月¥8.9k → ¥45.6k(5.1倍)。前月比で平均+15%程度の複利的な伸びで、<b>この先も放置すると増え続ける</b>見込みです。</li>
+<li>GPUインスタンスは8月に開始(¥6.7k→12月¥13.5k)。データ処理や学習用途の本格化とみられます。</li>
+<li>DATASTORE JP ストレージは¥2.2k → ¥9.5k。データが溜まる一方で削減されていません。</li>
+<li>EDGEHOST VPSは¥1,480固定。</li></ul></div>
+
+<div class="card"><h3 style="margin:0">食費/外食: デリバリー依存が上昇</h3>
+<svg id="deli" viewBox="0 0 900 240"></svg>
+<ul><li>外食カテゴリの46%(¥163k)がデリバリーイーツ(66回)。12月は9回で最大です。</li>
+<li>スーパー2店(フレッシュマート青葉・スーパーみどり)は各24回、合計¥116k。月2回ずつ定期的に買い出しています。</li>
+<li>12月は¥43,292と年間最高。年末要因もありますが、デリバリー増加の傾向と一致します。</li></ul></div>
+
+<div class="card"><h3 style="margin:0">SaaS/ソフトウェア: 月額は安定、年額が4月に集中</h3>
+<ul><li>月額分は約¥3.0〜3.3万円で安定(NEXUS AI Pro ¥4,950、CodePilot ¥3,960、DesignHub ¥2,980 など約10サービス)。</li>
+<li>NEXUS AI API従量課金は¥2.6k〜6.5kで増減しており、上昇傾向はありません。</li>
+<li>年額プランが4月・7月に集中(7月はIconVault ¥13,200)。次回更新時期の見通しに使えます。</li>
+<li>会議ツールがMeetSync(¥2,420)とTalkBridge(¥2,178)で重複しており、見直し候補です。</li></ul></div>
+
+<div class="card"><h3 style="margin:0">通信/公共料金: 冬に電気・ガスが上がる季節性</h3>
+<svg id="util" viewBox="0 0 900 240"></svg>
+<ul><li>電気は¥10.4k(春〜秋) → 12月¥15.3k、ガスは¥4.7k → 12〜2月は¥7.5〜7.8k。暖房期は約1.5倍です。8月も電気が¥13.8kに上がっています(冷房)。</li>
+<li>光回線(¥5,280)とモバイル(¥3,278)は固定。水道は隔月請求(年6回)です。</li></ul></div>
+
+<div class="card"><h3 style="margin:0">物品/EC・交通/レジャー・固定費</h3>
+<ul><li><b>物品/EC</b>(¥260k)は37件で、3月と9月の高額品(モニター¥42.8k、チェア¥38.5k)が全体の31%。それ以外は月1〜2万円。</li>
+<li><b>交通/レジャー</b>(¥110k)は月ごとのばらつきが最大(¥1.3k〜¥32.4k)。宿泊・旅行が5月と11月に集中しています。</li>
+<li><b>保険</b>(¥6,480×12)と<b>サブスク/エンタメ</b>(¥2,570×12、動画配信など)は完全に固定で、変動はありません。</li></ul></div>
+
+<h2>4. レシートとCSVの突き合わせ</h2>
+<div class="card warn"><table>
+<tr><th>日付</th><th>店舗</th><th>内容</th><th>金額</th><th>CSVとの一致</th></tr>
+<tr><td>2/09</td><td>喫茶 青葉堂</td><td>カフェ・軽食</td><td>¥1,650</td><td>なし</td></tr>
+<tr><td>3/28</td><td>マートエブリ</td><td>コンビニ(軽食・文具)</td><td>¥1,119</td><td>なし</td></tr>
+<tr><td>5/04</td><td>ホテルシエロ大阪</td><td>宿泊+朝食</td><td>¥13,000</td><td>CSVは5/03に¥18,600(金額・日付が異なる)</td></tr>
+<tr><td>5/14</td><td>さくら交通</td><td>タクシー</td><td>¥3,140</td><td>なし</td></tr>
+<tr><td>6/22</td><td>ブックスパレット</td><td>技術書3冊</td><td>¥7,700</td><td>なし</td></tr>
+<tr><td>8/03</td><td>テクノプラザ電器</td><td>マウス・USB等</td><td>¥9,840</td><td>なし</td></tr>
+<tr><td>9/17</td><td>ハピネス薬局</td><td>日用品・飲料</td><td>¥1,396</td><td>なし</td></tr>
+<tr><td>10/11</td><td>炭火や 炎座</td><td>居酒屋(2名)</td><td>¥5,420</td><td>なし</td></tr>
+<tr><td>11/09</td><td>ペトロワン 青葉IC SS</td><td>ガソリン 32.1L(¥167/L)</td><td>¥5,361</td><td>なし</td></tr>
+<tr><td>12/15</td><td>スーパーみどり 台町店</td><td>食料品・日用品</td><td>¥1,358</td><td>CSVの同店は別日・別金額</td></tr>
+</table>
+<ul><li>10枚はすべて<b>現金払い</b>です。日付・金額が一致するCSV行はありませんでした。CSVは口座・カード明細で、現金支出は別管理になっているとみられます。</li>
+<li>合計¥49,984は年間CSVの約2.4%。ただしレシートはサンプル10枚で、実際の現金支出はこれより大きい可能性があります。</li>
+<li>ガソリン代、書籍、タクシーなど、CSVに存在しない費目があります。分類を足す場合は「燃料」「書籍/研修」の追加が候補です。</li>
+<li>ホテルはCSV(¥18,600)とレシート(¥13,000)で金額が違います。予約時の事前決済と現地精算の可能性があり、二重計上の確認が必要です。</li></ul></div>
+
+<h2>5. 提案</h2>
+<div class="card insight"><ul>
+<li><b>クラウド費の上限アラート・予算設定</b>: 最優先。GPUインスタンスの停止忘れ、不要ストレージの整理を確認。</li>
+<li>デリバリーの頻度を週1〜2回に抑えれば、12月水準で月約1万円の削減になります。</li>
+<li>重複する会議ツールを1つに統合(年約2.6万円)。</li>
+<li>年額プランの更新月(4月・7月)を予算に先取りで計上する。</li>
+<li>現金支出(レシート分)を同じ形式のCSVに入力し、全体を一元化する。</li></ul>
+<p class="sub">注: 12月までの傾向を踏まえた見立てで、将来を保証するものではありません。レシートの金額は画像から目視で読み取っています。</p></div>
+
+<script>
+const months=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const col=['#2563eb','#d97706','#0f9d7a','#9333ea','#dc2626','#0891b2','#65a30d','#6b7280'];
+const cats=[['SaaS/ソフトウェア',[31765,32713,31553,140871,31872,32364,43111,29508,32278,30346,32150,29614]],
+['クラウド/インフラ',[12608,15047,17234,18993,21687,24655,29684,39017,48147,55980,59550,70010]],
+['通信/公共料金',[37698,31557,34478,23707,32333,23738,34181,27000,32175,23703,32867,31624]],
+['食費/外食',[15189,30804,20833,28089,27347,29752,26982,37735,29084,33078,32546,43292]],
+['物品/EC',[14705,11415,59046,15521,16680,9206,19532,22073,46829,22146,10784,12632]],
+['交通/レジャー',[3158,5003,10808,8446,27853,5747,6550,5011,1278,2911,32371,1333]],
+['保険',Array(12).fill(6480)],['サブスク/エンタメ',Array(12).fill(2570)]];
+const NS='http://www.w3.org/2000/svg';
+const yen=n=>'¥'+n.toLocaleString();
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function axes(svg,W,H,m,max,step){for(let v=0;v<=max;v+=step){const y=H-m.b-(H-m.t-m.b)*v/max;el(svg,'line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:'#8884',"stroke-width":.5});el(svg,'text',{x:m.l-6,y,"text-anchor":'end',dy:4},v/1000+'k')}}
+// stacked monthly
+(function(){const s=document.getElementById('monthly'),W=900,H=340,m={l:44,r:10,t:10,b:28};const tot=months.map((_,i)=>cats.reduce((a,c)=>a+c[1][i],0));const max=250000;axes(s,W,H,m,max,50000);
+const bw=(W-m.l-m.r)/12;months.forEach((mo,i)=>{let y=H-m.b;cats.forEach((c,k)=>{const h=(H-m.t-m.b)*c[1][i]/max;y-=h;const r=el(s,'rect',{x:m.l+i*bw+bw*.18,y,width:bw*.64,height:h,fill:col[k]});el(r,'title',{},`${mo} ${c[0]} ${yen(c[1][i])}`)});
+el(s,'text',{x:m.l+i*bw+bw/2,y:H-10,"text-anchor":'middle'},mo);el(s,'text',{x:m.l+i*bw+bw/2,y:y-4,"text-anchor":'middle'},Math.round(tot[i]/1000)+'k')});
+document.getElementById('lg1').innerHTML=cats.map((c,k)=>`<span><i style="background:${col[k]}"></i>${c[0]}</span>`).join('')})();
+// cat bar
+(function(){const s=document.getElementById('cats'),tot=cats.map(c=>c[1].reduce((a,b)=>a+b,0)).map((v,i)=>[cats[i][0],v,i]).sort((a,b)=>b[1]-a[1]);const all=tot.reduce((a,b)=>a+b[1],0);const W=900,rh=32;tot.forEach((t,i)=>{const w=(W-330)*t[1]/tot[0][1],y=i*rh+6;el(s,'text',{x:150,y:y+16,"text-anchor":'end',style:'font-size:13px'},t[0]);el(s,'rect',{x:160,y,width:w,height:22,fill:col[t[2]],rx:3});el(s,'text',{x:166+w,y:y+16,style:'font-size:12px'},`${yen(t[1])}(${(t[1]/all*100).toFixed(1)}%)`)})})();
+// table
+(function(){const t=document.getElementById('cattbl');const rows=cats.map(c=>{const v=c[1],sum=v.reduce((a,b)=>a+b,0);return [c[0],sum,sum/12,Math.max(...v),Math.min(...v)]}).sort((a,b)=>b[1]-a[1]);
+t.innerHTML='<tr><th>カテゴリ</th><th>年間</th><th>月平均</th><th>最大月</th><th>最小月</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${yen(r[1])}</td><td>${yen(Math.round(r[2]))}</td><td>${yen(r[3])}</td><td>${yen(r[4])}</td></tr>`).join('')})();
+function line(id,series,max,step,W=900,H=260){const s=document.getElementById(id),m={l:44,r:10,t:14,b:28};axes(s,W,H,m,max,step);const bw=(W-m.l-m.r)/12;
+months.forEach((mo,i)=>el(s,'text',{x:m.l+i*bw+bw/2,y:H-8,"text-anchor":'middle'},mo));
+series.forEach(([n,v,c,dash])=>{const pts=v.map((y,i)=>[m.l+i*bw+bw/2,H-m.b-(H-m.t-m.b)*y/max]);el(s,'polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,"stroke-width":2.5,"stroke-dasharray":dash||''});
+pts.forEach((p,i)=>{const d=el(s,'circle',{cx:p[0],cy:p[1],r:3.5,fill:c});el(d,'title',{},`${n} ${months[i]} ${yen(v[i])}`)});
+el(s,'text',{x:pts[11][0]-4,y:pts[11][1]-8,"text-anchor":'end',style:`fill:${c};font-size:12px`},n)})}
+line('cloud',[['利用料',[8928,10801,12348,13451,15560,18129,22041,24573,31665,36859,39212,45599],col[1]],['ストレージ',[2200,2766,3406,4062,4647,5046,6163,6299,7236,7273,7958,9451],col[0]],['GPU',[0,0,0,0,0,0,0,6665,7766,10368,10900,13480],col[4]]],50000,10000);
+line('deli',[['デリバリー',[4444,8170,6632,9543,14447,14305,11806,13888,16096,20262,20784,22916],col[3]]],25000,5000,900,240);
+line('util',[['電気',[14078,15283,10430,10497,10648,10534,12934,13784,10391,10429,10392,15266],col[1]],['ガス',[7460,7716,7347,4652,4785,4646,4685,4658,4779,4716,4714,7800],col[5]]],16000,4000,900,240);
+</script></main></body></html>
