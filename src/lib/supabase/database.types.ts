@@ -91,11 +91,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "expenses_upload_id_fkey"
-            columns: ["upload_id"]
+            foreignKeyName: "expenses_upload_id_user_id_fkey"
+            columns: ["upload_id", "user_id"]
             isOneToOne: false
             referencedRelation: "uploads"
-            referencedColumns: ["id"]
+            referencedColumns: ["id", "user_id"]
           },
         ]
       }
