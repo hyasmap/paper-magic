@@ -13,3 +13,7 @@ playwright/.cache/
 # next
 next-env.d.ts
 *.tsbuildinfo
+
+# env
+.env
+.env*.local
