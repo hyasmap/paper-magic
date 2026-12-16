@@ -18,7 +18,7 @@ export default defineConfig({
   webServer: {
     command: `npx next dev --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: process.env.E2E_REUSE_SERVER === "1",
     timeout: 120_000,
   },
 });

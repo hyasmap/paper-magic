@@ -6,7 +6,7 @@ const eslintConfig = [
   ...typescript,
   {
     ignores: [
-      "node_modules/**",
+      "**/node_modules/**",
       "**/.next/**",
       "artifact/**",
       "src/csv/**",

@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Paper Magic",
   description: "個人事業主向け経費管理",
 };

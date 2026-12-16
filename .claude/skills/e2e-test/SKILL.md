@@ -9,7 +9,7 @@ Next.js の画面を Playwright で実際にブラウザ操作して検証する
 
 ## 構成
 
-- 設定: `playwright.config.ts`(`next dev` をポート 3100 で自動起動。起動済みなら再利用)
+- 設定: `playwright.config.ts`(`next dev` をポート 3100 で自動起動。既定では既存サーバーを再利用しない)
 - テスト: `e2e/*.spec.ts`
 - 成果物: `playwright-report/`, `test-results/`(git 管理外)
 
@@ -22,7 +22,8 @@ Next.js の画面を Playwright で実際にブラウザ操作して検証する
    - テスト名: `npx playwright test -g "見出し"`
 4. 結果を報告する。通過件数と失敗件数、失敗したテスト名とエラーを実際の出力から書く。実行していないものを「通った」と書かない。
 
-ポートが埋まっている場合は `E2E_PORT=3200 npm run test:e2e` で変更する。
+ポートが埋まっている場合は `E2E_PORT=3200 npm run test:e2e` で変更する。別 worktree や他の Claude のサーバーを誤って使わないため、既存サーバーの再利用は `E2E_REUSE_SERVER=1` を付けたときだけ行う。
+同じディレクトリで `npm run dev` を起動したまま実行すると `.next` のロックで失敗することがある。その場合は先に dev サーバーを止める。
 
 ## 失敗したとき
 
