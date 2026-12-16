@@ -5,7 +5,16 @@ const eslintConfig = [
   ...coreWebVitals,
   ...typescript,
   {
-    ignores: ["node_modules/**", ".next/**", "artifact/**", "src/csv/**", "src/receipts/**"],
+    ignores: [
+      "node_modules/**",
+      "**/.next/**",
+      "artifact/**",
+      "src/csv/**",
+      "src/receipts/**",
+      "**/playwright-report/**",
+      "**/test-results/**",
+      ".claude/worktrees/**",
+    ],
   },
 ];
 
