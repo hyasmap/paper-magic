@@ -12,31 +12,40 @@ export const NAV_ITEMS = [
   { href: "/settings", label: "設定", glyph: "設" },
 ] as const;
 
-export function Sidebar({ userName = "山田 太郎", plan = "個人事業主プラン" }: { userName?: string; plan?: string }) {
+export function isActivePath(pathname: string, href: string): boolean {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+}
+
+type SidebarProps = { userName?: string; plan?: string };
+
+/**
+ * 表示本体。month を props で受け取り、useSearchParams に依存しない。
+ * Suspense の fallback にも使い、初回 HTML にナビを出す(リンクは month なし)。
+ */
+export function SidebarView({ month = null, userName = "山田 太郎", plan = "個人事業主プラン" }: SidebarProps & { month?: string | null }) {
   const pathname = usePathname();
-  const month = useSearchParams().get("month");
 
   return (
     <aside className="flex w-56 flex-none flex-col bg-navy pt-[22px] pb-[18px] text-[#e8edf3]">
-      <Link href="/" className="mb-3.5 block border-b border-navy-line px-[22px] pb-5" aria-label="Paper Magic">
+      <Link href="/" className="mb-3.5 block no-underline border-b border-navy-line px-[22px] pb-5" aria-label="Paper Magic">
         <Logo />
       </Link>
       <nav className="flex flex-col" aria-label="メインメニュー">
         {NAV_ITEMS.map(({ href, label, glyph }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          const active = isActivePath(pathname, href);
           const to = month && href !== "/settings" ? `${href}?month=${month}` : href;
           return (
             <Link
               key={href}
               href={to}
               aria-current={active ? "page" : undefined}
-              className={`flex items-center gap-3 border-l-[3px] px-[19px] py-[11px] text-[13px] tracking-[0.06em] ${
+              className={`flex items-center gap-3 no-underline border-l-[3px] px-[19px] py-[11px] text-[13px] tracking-[0.06em] ${
                 active
                   ? "border-blue bg-blue/[0.18] text-white"
                   : "border-transparent text-side-text hover:text-white"
               }`}
             >
-              <span className={`font-serif text-xs ${active ? "text-blue-soft" : ""}`}>{glyph}</span>
+              <span aria-hidden="true" className={`font-serif text-xs ${active ? "text-blue-soft" : ""}`}>{glyph}</span>
               {label}
             </Link>
           );
@@ -53,4 +62,10 @@ export function Sidebar({ userName = "山田 太郎", plan = "個人事業主プ
       </div>
     </aside>
   );
+}
+
+/** URL の ?month= を引き継ぐサイドバー。useSearchParams を使うため Suspense 配下で使う。 */
+export function Sidebar(props: SidebarProps) {
+  const month = useSearchParams().get("month");
+  return <SidebarView month={month} {...props} />;
 }

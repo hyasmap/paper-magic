@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { Sidebar } from "./Sidebar";
+import { Sidebar, SidebarView } from "./Sidebar";
 import { MonthSwitcher } from "./MonthSwitcher";
 import { getLatestDataMonth } from "@/lib/latest-month";
 
@@ -26,7 +26,7 @@ export function AppShell({
 }) {
   return (
     <div className="flex min-h-screen bg-surface text-ink">
-      <Suspense fallback={<aside className="w-56 flex-none bg-navy" />}>
+      <Suspense fallback={<SidebarView />}>
         <Sidebar />
       </Suspense>
       <div className="flex min-w-0 flex-1 flex-col">

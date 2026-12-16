@@ -24,7 +24,7 @@ export function MonthSwitcher({ defaultMonth, size = "lg" }: { defaultMonth: str
     size === "lg"
       ? "w-8 h-[34px] text-[13px]"
       : "w-[30px] h-8 text-xs";
-  const arrow = `inline-flex items-center justify-center text-sub ${btn}`;
+  const arrow = `inline-flex items-center justify-center no-underline text-sub ${btn}`;
 
   return (
     <div className="flex items-center border border-line bg-surface">

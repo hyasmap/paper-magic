@@ -12,10 +12,17 @@ describe("format", () => {
     expect(formatMonthDay("2024-01-05")).toBe("1/5");
     expect(formatMonthDay(new Date(2026, 5, 4))).toBe("6/4");
     expect(() => formatMonthDay("bad")).toThrow();
+    expect(() => formatMonthDay("2026-13-01")).toThrow();
+    expect(() => formatMonthDay("2026-06-32")).toThrow();
+    expect(() => formatMonthDay("2026-06-00")).toThrow();
+    expect(() => formatMonthDay("2026-02-30")).toThrow();
+    expect(formatMonthDay("2024-02-29")).toBe("2/29");
   });
   it("formatMonthLabel", () => {
     expect(formatMonthLabel("2026-06")).toBe("2026年6月");
     expect(formatMonthLabel("2024-12")).toBe("2024年12月");
+    expect(() => formatMonthLabel("2026-13")).toThrow();
+    expect(() => formatMonthLabel("2026-00")).toThrow();
   });
   it("formatSignedPercent", () => {
     expect(formatSignedPercent(0.124)).toBe("＋12.4%");

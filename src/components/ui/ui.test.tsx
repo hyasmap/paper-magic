@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { StatusBadge, Button, FileDropZone, StatCard } from ".";
+import { matchesAccept } from "./FileDropZone";
 
 describe("ui", () => {
   it("StatusBadge のラベル", () => {
@@ -30,5 +31,25 @@ describe("ui", () => {
     );
     expect(screen.getByText("CSVファイル")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ファイルを選択" })).toBeInTheDocument();
+  });
+  it("matchesAccept は拡張子と MIME で絞る", () => {
+    expect(matchesAccept({ name: "a.CSV", type: "" }, ".csv")).toBe(true);
+    expect(matchesAccept({ name: "a.txt", type: "text/plain" }, ".csv")).toBe(false);
+    expect(matchesAccept({ name: "a.jpg", type: "image/jpeg" }, "image/*")).toBe(true);
+    expect(matchesAccept({ name: "a.pdf", type: "application/pdf" }, "image/*,.csv")).toBe(false);
+    expect(matchesAccept({ name: "a.pdf", type: "application/pdf" })).toBe(true);
+  });
+  it("FileDropZone はドロップ時も accept で絞り、はじいたファイルを渡さない", () => {
+    const onFiles = vi.fn();
+    render(
+      <FileDropZone icon="表" title="CSV" description={["a"]} buttonLabel="選択" hint="" accept=".csv" multiple onFiles={onFiles} />,
+    );
+    const zone = screen.getByText("CSV").closest("div")!;
+    const csv = new File(["x"], "a.csv", { type: "text/csv" });
+    const txt = new File(["x"], "b.txt", { type: "text/plain" });
+    fireEvent.drop(zone, { dataTransfer: { files: [txt] } });
+    expect(onFiles).not.toHaveBeenCalled();
+    fireEvent.drop(zone, { dataTransfer: { files: [csv, txt] } });
+    expect(onFiles).toHaveBeenCalledWith([csv]);
   });
 });

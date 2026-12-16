@@ -37,3 +37,21 @@ export function TableRow({
     </div>
   );
 }
+
+/** ヘッダー行のセル(role=columnheader)。列幅は className で指定する。 */
+export function TableHeadCell({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div role="columnheader" className={className}>
+      {children}
+    </div>
+  );
+}
+
+/** 本文行のセル(role=cell)。列幅は className で指定する。 */
+export function TableCell({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div role="cell" className={className}>
+      {children}
+    </div>
+  );
+}

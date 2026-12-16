@@ -4,6 +4,22 @@ import { useRef, useState, type DragEvent } from "react";
 import { Button } from "./Button";
 
 /** ドロップ領域(破線枠)。ファイルは onFiles で受け取る。 */
+/** accept(`.csv,image/*,image/png` 形式)に合うか。accept 未指定なら常に true。 */
+export function matchesAccept(file: Pick<File, "name" | "type">, accept?: string): boolean {
+  const rules = (accept ?? "")
+    .split(",")
+    .map((r) => r.trim().toLowerCase())
+    .filter(Boolean);
+  if (!rules.length) return true;
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  return rules.some((r) => {
+    if (r.startsWith(".")) return name.endsWith(r);
+    if (r.endsWith("/*")) return type.startsWith(r.slice(0, -1));
+    return type === r;
+  });
+}
+
 export function FileDropZone({
   icon,
   title,
@@ -29,7 +45,9 @@ export function FileDropZone({
   const [over, setOver] = useState(false);
 
   const handle = (files: FileList | null) => {
-    if (files && files.length) onFiles?.(Array.from(files));
+    if (!files || !files.length) return;
+    const accepted = Array.from(files).filter((file) => matchesAccept(file, accept));
+    if (accepted.length) onFiles?.(multiple ? accepted : accepted.slice(0, 1));
   };
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
