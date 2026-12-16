@@ -1,8 +1,20 @@
-export default function Home() {
+import Link from "next/link";
+import { AppShell } from "@/components/layout";
+import { Placeholder } from "@/components/layout/Placeholder";
+import { buttonClass } from "@/components/ui";
+
+export default function DashboardPage() {
   return (
-    <main>
-      <h1>Paper Magic</h1>
-      <p>個人事業主向け経費管理</p>
-    </main>
+    <AppShell
+      title="ダッシュボード"
+      showMonth
+      actions={
+        <Link href="/upload" className={buttonClass("primary")}>
+          ＋ アップロード
+        </Link>
+      }
+    >
+      <Placeholder text="ダッシュボードは準備中です" />
+    </AppShell>
   );
 }

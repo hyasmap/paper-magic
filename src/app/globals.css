@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #10233c;
+  --color-navy-line: #24405f;
+  --color-navy-avatar: #1f3d63;
+  --color-blue: #1d6fe0;
+  --color-blue-dark: #1659b8;
+  --color-blue-text: #1b5fb8;
+  --color-blue-tint: #e3edfa;
+  --color-blue-soft: #8fb4e8;
+  --color-bg: #edf1f5;
+  --color-surface: #f7f9fb;
+  --color-line: #dbe1e9;
+  --color-ink: #1a2537;
+  --color-sub: #5c6b80;
+  --color-side-text: #93a5bd;
+  --color-success: #2e7d5b;
+  --color-success-line: #9cc5b3;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
